@@ -91,12 +91,15 @@ print(f"✅ Total llamadas encontradas: {len(calls)}")
 # KPI por departamento
 stats = defaultdict(lambda: {
     "total": 0,
+    "inbound": 0,
+    "outbound": 0,
     "connected": 0,
     "busy": 0,
     "no_answer": 0,
     "hang_up": 0,
     "wrong_number": 0,
-    "call_failed": 0
+    "call_failed": 0,
+    "talk_time": 0
 })
 global_inbound = 0
 global_outbound = 0
@@ -119,6 +122,13 @@ for call in calls:
     )
     resultado = call.get("result", "")
     stats[depto]["total"] += 1
+    if direccion == "Inbound":
+        stats[depto]["inbound"] += 1
+    elif direccion == "Outbound":
+        stats[depto]["outbound"] += 1
+    stats[depto]["talk_time"] += (
+        call.get("duration", 0) or 0
+    )
     if resultado == "Call connected":
         stats[depto]["connected"] += 1
     elif resultado == "Busy":
@@ -146,9 +156,14 @@ for depto, valores in sorted(
 ):
     total = valores["total"]
     connected = valores["connected"]
-    efectividad = (
-        connected / total * 100
-        if total > 0 else 0
+    inbound = valores["inbound"]
+    outbound = valores["outbound"]
+    talk_time_min = (
+        valores["talk_time"] / 60
+    )
+    contact_rate = (
+        connected / outbound * 100
+        if outbound > 0 else 0
     )
     print(f"\n{depto}")
     print(f"Total llamadas: {total}")
@@ -158,17 +173,20 @@ for depto, valores in sorted(
     print(f"☎️ Hang Up: {valores['hang_up']}")
     print(f"❌ Wrong Number: {valores['wrong_number']}")
     print(f"🚨 Call Failed: {valores['call_failed']}")
-    print(f"🎯 Efectividad: {efectividad:.1f}%")
+    print(f"📲 Contact Rate Outbound: {contact_rate:.1f}%")
     mensaje += (
         f"🏢 {depto}\n"
-        f"Total llamadas: {total}\n"
+        f"📞 Total: {total}\n"
+        f"⬅️ Inbound: {inbound}\n"
+        f"➡️ Outbound: {outbound}\n"
         f"✅ Connected: {valores['connected']}\n"
-        f"📞 Busy: {valores['busy']}\n"
+        f"📴 Busy: {valores['busy']}\n"
         f"⏳ No Answer: {valores['no_answer']}\n"
         f"☎️ Hang Up: {valores['hang_up']}\n"
         f"❌ Wrong Number: {valores['wrong_number']}\n"
         f"🚨 Call Failed: {valores['call_failed']}\n"
-        f"🎯 Efectividad: {efectividad:.1f}%\n\n"
+        f"🕒 Talk Time: {talk_time_min:.1f} min\n"
+        f"📲 Contact Rate Outbound: {contact_rate:.1f}%\n\n"
     )
 print(mensaje)
 # Enviar a Chat RingCentral
