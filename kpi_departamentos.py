@@ -279,7 +279,7 @@ efectividad_global = (
     global_outbound_connected / global_outbound * 100
     if global_outbound > 0 else 0
 )
-talk_time_hrs = global_talk_time / 3600
+talk_time_min = global_talk_time / 60
 sms_text = (
     f"Tu codigo 1234 RC AYER\n"
     f"TotalCalls: {global_total}\n"
@@ -292,7 +292,7 @@ sms_text = (
     f"Wrong#: {global_wrong_number}\n"
     f"CallFailed: {global_call_failed}\n"
     f"FULLRateOutbnd: {efectividad_global:.1f}%\n"
-    f"TalkTime: {talk_time_hrs:.1f} hrs"
+    f"TalkTime: {talk_time_min:.1f} min"
 )
 for numero in SMS_TO.split(","):
     response = requests.post(
