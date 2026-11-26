@@ -93,6 +93,7 @@ stats = defaultdict(lambda: {
     "total": 0,
     "inbound": 0,
     "outbound": 0,
+    "outbound_connected": 0,
     "connected": 0,
     "busy": 0,
     "no_answer": 0,
@@ -131,6 +132,8 @@ for call in calls:
     )
     if resultado == "Call connected":
         stats[depto]["connected"] += 1
+        if direccion == "Outbound":
+        stats[depto]["outbound_connected"] += 1
     elif resultado == "Busy":
         stats[depto]["busy"] += 1
     elif resultado == "No Answer":
@@ -156,13 +159,14 @@ for depto, valores in sorted(
 ):
     total = valores["total"]
     connected = valores["connected"]
+    outbound_connected = valores["outbound_connected"]
     inbound = valores["inbound"]
     outbound = valores["outbound"]
     talk_time_min = (
         valores["talk_time"] / 60
     )
     contact_rate = (
-        connected / outbound * 100
+        outbound_connected / outbound * 100
         if outbound > 0 else 0
     )
     print(f"\n{depto}")
