@@ -162,7 +162,43 @@ for call in calls:
     ]:
         stats[depto]["call_failed"] += 1
 # Crear mensaje
-mensaje = "📊 KPI RINGCENTRAL - AYER\n\n"
+global_connected = 0
+global_outbound_connected = 0
+global_busy = 0
+global_no_answer = 0
+global_hang_up = 0
+global_wrong_number = 0
+global_call_failed = 0
+
+for valores in stats.values():
+    global_connected += valores["connected"]
+    global_outbound_connected += valores["outbound_connected"]
+    global_busy += valores["busy"]
+    global_no_answer += valores["no_answer"]
+    global_hang_up += valores["hang_up"]
+    global_wrong_number += valores["wrong_number"]
+    global_call_failed += valores["call_failed"]
+
+contact_rate_global = (
+    global_outbound_connected / global_outbound * 100
+    if global_outbound > 0 else 0
+)
+mensaje = (
+    "════════════════════\n"
+    "📊 GRAN TOTAL RESUMEN\n\n"
+    f"📞 Total Calls: {len(calls)}\n"
+    f"⬅️ Inbound: {global_inbound}\n"
+    f"➡️ Outbound: {global_outbound}\n"
+    f"✅ Connected: {global_connected}\n"
+    f"📴 Busy: {global_busy}\n"
+    f"⏳ No Answer: {global_no_answer}\n"
+    f"☎️ Hang Up: {global_hang_up}\n"
+    f"❌ Wrong Number: {global_wrong_number}\n"
+    f"🚨 Call Failed: {global_call_failed}\n"
+    f"📲 Contact Rate Outbound Global: {contact_rate_global:.1f}%\n"
+    f"🕒 Talk Time: {global_talk_time / 60:.1f} min\n\n"
+    "════════════════════\n\n"
+)
 mensaje += f"📅 Desde: {date_from}\n"
 mensaje += f"📅 Hasta: {date_to}\n\n"
 print("\n📊 KPI POR DEPARTAMENTO\n")
@@ -222,9 +258,10 @@ response = requests.post(
 )
 response.raise_for_status()
 print("✅ KPI enviado a RingCentral Chat")
-# KPI GLOBAL PARA SMS
+###KPI GLOBAL PARA SMS###
 global_total = len(calls)
 global_connected = 0
+global_outbound_connected = 0
 global_busy = 0
 global_no_answer = 0
 global_hang_up = 0
@@ -232,14 +269,15 @@ global_wrong_number = 0
 global_call_failed = 0
 for valores in stats.values():
     global_connected += valores["connected"]
+    global_outbound_connected += valores["outbound_connected"]
     global_busy += valores["busy"]
     global_no_answer += valores["no_answer"]
     global_hang_up += valores["hang_up"]
     global_wrong_number += valores["wrong_number"]
     global_call_failed += valores["call_failed"]
 efectividad_global = (
-    global_connected / global_total * 100
-    if global_total > 0 else 0
+    global_outbound_connected / global_outbound * 100
+    if global_outbound > 0 else 0
 )
 talk_time_hrs = global_talk_time / 3600
 sms_text = (
