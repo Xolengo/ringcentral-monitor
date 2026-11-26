@@ -11,7 +11,7 @@ CHAT_ID = os.getenv("RINGCENTRAL_CHAT_ID")
 SMS_FROM = os.getenv("RINGCENTRAL_SMS_FROM")
 SMS_TO = os.getenv("RINGCENTRAL_SMS_TO")
 
-# Obtener Access Token
+###Obtener Access Token###
 response = requests.post(
     "https://platform.ringcentral.com/restapi/oauth/token",
     auth=(CLIENT_ID, CLIENT_SECRET),
@@ -205,18 +205,18 @@ efectividad_global = (
 )
 talk_time_hrs = global_talk_time / 3600
 sms_text = (
-    f"Tu código es\n"
-    f"RingCentral Todas las calls de AYER\n"
+    f"Your CODE_\n"
+    f"KPI RC-AYER\n"
     f"TotalCalls: {global_total}\n"
-    f"TotalInbound: {global_inbound}\n"
-    f"TotalOutbound: {global_outbound}\n"
-    f"Conctd: {global_connected}\n"
+    f"TotalIn: {global_inbound}\n"
+    f"TotalOut: {global_outbound}\n"
+    f"Connctd: {global_connected}\n"
     f"Busy: {global_busy}\n"
     f"NoAnsw: {global_no_answer}\n"
     f"HangUp: {global_hang_up}\n"
     f"Wrong#: {global_wrong_number}\n"
     f"CallFailed: {global_call_failed}\n"
-    f"TotalContactRateOutbound: {efectividad_global:.1f}%\n"
+    f"FULLRateOutbnd: {efectividad_global:.1f}%\n"
     f"TalkTime: {talk_time_hrs:.1f} hrs"
 )
 for numero in SMS_TO.split(","):
