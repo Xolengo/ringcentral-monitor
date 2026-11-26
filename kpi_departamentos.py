@@ -133,7 +133,7 @@ for call in calls:
     if resultado == "Call connected":
         stats[depto]["connected"] += 1
         if direccion == "Outbound":
-        stats[depto]["outbound_connected"] += 1
+            stats[depto]["outbound_connected"] += 1
     elif resultado == "Busy":
         stats[depto]["busy"] += 1
     elif resultado == "No Answer":
