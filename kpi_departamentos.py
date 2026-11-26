@@ -185,7 +185,7 @@ response = requests.post(
 response.raise_for_status()
 print("✅ KPI enviado a RingCentral Chat")
 # KPI GLOBAL PARA SMS
-global_total = 0
+global_total = len(calls)
 global_connected = 0
 global_busy = 0
 global_no_answer = 0
@@ -193,7 +193,6 @@ global_hang_up = 0
 global_wrong_number = 0
 global_call_failed = 0
 for valores in stats.values():
-    global_total += valores["total"]
     global_connected += valores["connected"]
     global_busy += valores["busy"]
     global_no_answer += valores["no_answer"]
