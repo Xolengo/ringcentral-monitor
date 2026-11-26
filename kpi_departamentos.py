@@ -68,7 +68,7 @@ for ext in extensions:
         "departamento": depto,
         "site": site
     }
-print(f"✅ Departamentos cargados: {len(dept_map)}")
+print(f"✅ Extensiones cargadas: {len(ext_info)}")
 # Obtener Call Log
 calls = []
 page = 1
@@ -107,7 +107,8 @@ stats = defaultdict(lambda: {
     "hang_up": 0,
     "wrong_number": 0,
     "call_failed": 0,
-    "talk_time": 0
+    "talk_time": 0,
+    "site": ""
 })
 global_inbound = 0
 global_outbound = 0
@@ -133,6 +134,7 @@ for call in calls:
     )
     depto = info["departamento"]
     site = info["site"]
+    stats[depto]["site"] = site
     resultado = call.get("result", "")
     stats[depto]["total"] += 1
     if direccion == "Inbound":
@@ -174,6 +176,7 @@ for depto, valores in sorted(
     outbound_connected = valores["outbound_connected"]
     inbound = valores["inbound"]
     outbound = valores["outbound"]
+    site = valores["site"]
     talk_time_min = (
         valores["talk_time"] / 60
     )
