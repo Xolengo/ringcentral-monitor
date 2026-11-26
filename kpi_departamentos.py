@@ -281,7 +281,7 @@ efectividad_global = (
 )
 talk_time_hrs = global_talk_time / 3600
 sms_text = (
-    f"Your CODE_\n"
+    f"Your codigo\n"
     f"KPI RC-AYER\n"
     f"TotalCalls: {global_total}\n"
     f"TotalIn: {global_inbound}\n"
