@@ -203,17 +203,11 @@ efectividad_global = (
     global_connected / global_total * 100
     if global_total > 0 else 0
 )
-agentes_activos = len(stats)
-outbound_por_agente = (
-    global_outbound / agentes_activos
-    if agentes_activos > 0 else 0
-)
 talk_time_hrs = global_talk_time / 3600
 sms_text = (
     f"Tu código es\n"
     f"RingCentral Todas las calls de AYER\n"
     f"TotalCalls: {global_total}\n"
-    f"AVGOutboundAgnt: {outbound_por_agente:.1f}\n"
     f"TotalInbound: {global_inbound}\n"
     f"TotalOutbound: {global_outbound}\n"
     f"Conctd: {global_connected}\n"
