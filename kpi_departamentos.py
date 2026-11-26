@@ -53,14 +53,21 @@ response.raise_for_status()
 extensions = response.json()["records"]
 print(f"✅ Extensiones encontradas: {len(extensions)}")
 # Crear mapa ExtensionId -> Departamento o Nombre
-dept_map = {}
+ext_info = {}
 for ext in extensions:
     ext_id = str(ext["id"])
     depto = (
         ext.get("contact", {}).get("department")
-        or f"[{ext.get('type')}] {ext.get('name')}"
+        or "Sin departamento"
     )
-    dept_map[ext_id] = depto
+    site = (
+        ext.get("site", {}).get("name")
+        or "Sin sitio"
+    )
+    ext_info[ext_id] = {
+        "departamento": depto,
+        "site": site
+    }
 print(f"✅ Departamentos cargados: {len(dept_map)}")
 # Obtener Call Log
 calls = []
@@ -117,10 +124,15 @@ for call in calls:
     ext_id = call.get("from", {}).get("extensionId")
     if not ext_id:
         continue
-    depto = dept_map.get(
+    info = ext_info.get(
         str(ext_id),
-        "Sin departamento"
+        {
+            "departamento": "Sin departamento",
+            "site": "Sin sitio"
+        }
     )
+    depto = info["departamento"]
+    site = info["site"]
     resultado = call.get("result", "")
     stats[depto]["total"] += 1
     if direccion == "Inbound":
@@ -179,7 +191,8 @@ for depto, valores in sorted(
     print(f"🚨 Call Failed: {valores['call_failed']}")
     print(f"📲 Contact Rate Outbound: {contact_rate:.1f}%")
     mensaje += (
-        f"🏢 {depto}\n"
+        f"🏢 Depto: {depto}\n"
+        f"📍 Site: {site}\n"
         f"📞 Total: {total}\n"
         f"⬅️ Inbound: {inbound}\n"
         f"➡️ Outbound: {outbound}\n"
